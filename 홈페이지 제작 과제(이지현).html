@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LEE JI HYUN — 초등교사 · SW/AI 교육</title>
+<meta name="description" content="교사이자 SW·AI 교육에 관심 있는 이지현입니다." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --ink:#0D0D0D;
+    --ink-soft:#3F3F3F;
+    --mute:#8C8C8C;
+    --line:#E8E8E8;
+    --bg-strength:.10;        /* 배경 사진을 넣을 때의 농도 */
+    --pad: clamp(20px, 4.2vw, 52px);
+    --kr:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --en:"Archivo","Pretendard",sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100dvh;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--kr);
+    -webkit-font-smoothing:antialiased;
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    gap:clamp(28px,5vh,56px);
+    padding:var(--pad);
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* ── 배경 ────────────────────────────────────
+     기본은 순백입니다. 나중에 교실 사진을 옅게 깔고 싶으면
+     본문의 .bg 안에 있는 <img> 주석만 풀면 됩니다. */
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg img{
+    width:100%;height:100%;
+    object-fit:cover;
+    opacity:var(--bg-strength);
+    filter:grayscale(1) contrast(1.05);
+  }
+  .bg::after{ /* 사진 위를 덮어 글씨 가독성을 지켜 주는 흰 베일 */
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.5) 45%,rgba(255,255,255,.92) 100%);
+  }
+
+  body > *:not(.bg){position:relative;z-index:1}
+
+  /* ── 상단 ─────────────────────────────── */
+  header{
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:24px;flex-wrap:wrap;
+  }
+  .name{
+    font-family:var(--en);
+    font-weight:600;
+    font-size:clamp(19px,2.5vw,26px);
+    letter-spacing:.26em;
+    line-height:1.1;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .name-sub{
+    margin-top:10px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--mute);font-family:var(--en);
+  }
+
+  nav ul{list-style:none;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{
+    display:inline-block;
+    padding:10px 18px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-decoration:none;
+    background:rgba(255,255,255,.6);
+    transition:background .25s ease,color .25s ease,border-color .25s ease;
+    white-space:nowrap;
+  }
+  nav a:hover,nav a:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink)}
+  nav a.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  nav a.primary:hover,nav a.primary:focus-visible{background:transparent;color:var(--ink)}
+
+  /* ── 가운데 ───────────────────────────── */
+  main{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    gap:clamp(28px,5vw,72px);
+  }
+
+  .portrait{
+    position:relative;
+    width:clamp(230px,26vw,320px);
+    aspect-ratio:1;
+    display:grid;place-items:center;
+    flex:none;
+  }
+  .portrait .ring{position:absolute;inset:0;animation:spin 44s linear infinite}
+  .portrait .ring text{
+    font-family:var(--en);
+    font-size:12.5px;letter-spacing:0;   /* 자간은 textLength가 자동 분배 */
+    fill:var(--mute);text-transform:uppercase;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .portrait figure{
+    width:74%;aspect-ratio:1;border-radius:50%;
+    overflow:hidden;background:#F2F2F2;
+    border:1px solid var(--line);
+    display:grid;place-items:center;
+  }
+  .portrait figure img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .eyebrow{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--mute);font-family:var(--en);
+    display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::after{content:"";height:1px;flex:1;background:var(--line);max-width:120px}
+
+  h2{
+    margin:18px 0 16px;
+    font-size:clamp(28px,4.2vw,42px);
+    font-weight:600;letter-spacing:-.02em;line-height:1.25;
+    word-break:keep-all;
+  }
+  .intro{max-width:44rem}
+  .lead{
+    max-width:36em;                 /* 한 줄을 길게 → 문장이 일찍 끊기지 않음 */
+    font-size:clamp(14.5px,1.5vw,16px);
+    line-height:1.85;color:var(--ink-soft);
+    word-break:keep-all;            /* 한글 단어가 중간에서 안 끊기게 */
+    overflow-wrap:break-word;
+    text-wrap:pretty;
+  }
+  .lead + .lead{margin-top:14px}
+
+  .facts{margin-top:32px}
+  .facts .row{
+    display:flex;align-items:baseline;gap:18px;
+    padding:11px 0;border-top:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .facts .row:last-child{border-bottom:1px solid var(--line)}
+  .facts dt{
+    flex:none;width:54px;
+    font-family:var(--en);font-size:10.5px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--mute);
+  }
+  .facts dd{color:var(--ink-soft);word-break:keep-all}
+
+  /* ── 하단 ─────────────────────────────── */
+  footer{display:grid;justify-items:center;gap:18px;text-align:center}
+  .tagline{font-size:clamp(14px,1.6vw,16px);color:var(--ink-soft);letter-spacing:-.01em}
+  .social{list-style:none;display:flex;gap:6px}
+  .social a{
+    width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;color:var(--mute);
+    transition:color .2s ease,background .2s ease;
+  }
+  .social a:hover,.social a:focus-visible{color:var(--ink);background:#F2F2F2}
+  .social svg{width:18px;height:18px;fill:currentColor}
+
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  /* ── 등장 애니메이션 ─────────────────── */
+  .rise{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.3,1) forwards}
+  header.rise{animation-delay:.05s}
+  main .portrait.rise{animation-delay:.18s}
+  main .intro.rise{animation-delay:.3s}
+  footer.rise{animation-delay:.42s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* ── 반응형 ──────────────────────────── */
+  @media (max-width:860px){
+    body{gap:34px}
+    header{flex-direction:column;align-items:stretch;gap:18px}
+    nav ul{justify-content:flex-start}
+    nav a{padding:9px 15px;font-size:13px}
+    main{grid-template-columns:1fr;justify-items:center;text-align:center;gap:30px}
+    .eyebrow{justify-content:center}
+    .eyebrow::after{display:none}
+    .intro{max-width:100%}
+    .lead{max-width:34em;margin-inline:auto}
+    .facts .row{justify-content:center;gap:12px}
+    .facts dt{width:auto}
+    .portrait{width:min(60vw,240px)}
+  }
+  @media (max-width:420px){
+    .name{letter-spacing:.2em;font-size:18px}
+    nav ul{gap:6px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .portrait .ring{animation:none}
+    .rise{opacity:1;transform:none;animation:none}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ═══ 배경 ═══
+     기본은 흰 바탕입니다. 교실 사진을 아주 옅게 깔고 싶다면
+     아래 <img> 주석을 풀고 같은 폴더에 classroom.jpg 를 넣으세요.
+     농도는 CSS 위쪽 --bg-strength 로 조절합니다. -->
+<div class="bg">
+  <!-- <img src="classroom.jpg" alt="" /> -->
+</div>
+
+<!-- ═══ 상단 ═══ -->
+<header class="rise">
+  <div>
+    <h1 class="name">Lee Ji Hyun</h1>
+    <p class="name-sub">Elementary Teacher · SW &amp; AI Education</p>
+  </div>
+
+  <nav aria-label="주요 메뉴">
+    <ul>
+      <li><a href="#blog">교육 블로그</a></li>
+      <li><a href="#lecture">강의 · 연수</a></li>
+      <li><a href="#project">개발 프로젝트</a></li>
+      <li><a href="#contact" class="primary">협업 문의</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ═══ 가운데 ═══ -->
+<main>
+  <div class="portrait rise">
+    <svg class="ring" viewBox="0 0 320 320" aria-hidden="true">
+      <defs>
+        <path id="ringPath" d="M160,160 m-140,0 a140,140 0 1,1 280,0 a140,140 0 1,1 -280,0"/>
+      </defs>
+      <!-- textLength = 원 둘레(2πr, r=140) → 글자가 정확히 한 바퀴를 채웁니다 -->
+      <text xml:space="preserve" textLength="879.6" lengthAdjust="spacing"><textPath href="#ringPath" startOffset="0">LEE JI HYUN · SOFTWARE &amp; AI IN THE CLASSROOM · TEACH · MAKE · SHARE · </textPath></text>
+    </svg>
+
+    <!-- 프로필 사진: 아래 <img> 의 src 를 본인 사진으로 바꾸면 됩니다 -->
+    <figure>
+      <!-- <img src="profile.jpg" alt="이지현 프로필 사진" /> -->
+      <svg viewBox="0 0 100 100" aria-label="프로필 사진 자리" style="width:100%;height:100%">
+        <rect width="100" height="100" fill="#F2F2F2"/>
+        <circle cx="50" cy="40" r="15" fill="#D8D8D8"/>
+        <path d="M18 92c0-18 14-30 32-30s32 12 32 30z" fill="#D8D8D8"/>
+      </svg>
+    </figure>
+  </div>
+
+  <div class="intro rise">
+    <p class="eyebrow">Profile</p>
+    <h2>가르치고, 만들고, 나눕니다.</h2>
+    <p class="lead">교실에서 아이들과 소프트웨어와 인공지능을 배웁니다.</p>
+    <p class="lead">그 경험을 수업 자료와 연수, 작은 개발 프로젝트로 이어 갑니다. 기술이 아이들의 생각을 넓히는 도구가 되는 쪽에 관심이 많습니다.</p>
+
+    <dl class="facts">
+      <div class="row"><dt>현재</dt><dd>초등학교 교사</dd></div>
+      <div class="row"><dt>강의</dt><dd>SW · AI 교육 연수</dd></div>
+      <div class="row"><dt>개발</dt><dd>교실에서 쓰는 수업 도구</dd></div>
+    </dl>
+  </div>
+</main>
+
+<!-- ═══ 하단 ═══ -->
+<footer class="rise">
+  <p class="tagline">교사이자 SW·AI 교육에 관심 있는 이지현입니다.</p>
+
+  <ul class="social">
+    <li><a href="#" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.2c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.2c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4L15.8 12l-6.3 3.6z"/></svg>
+    </a></li>
+    <li><a href="#" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.4 2.23.07 1.27.08 1.65.08 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.4-1.27.07-1.65.08-4.85.08s-3.58 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.4-2.23C2.21 15.6 2.2 15.2 2.2 12s0-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.4C8.42 2.21 8.8 2.2 12 2.2zM12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.26-2.91.56-.79.3-1.46.72-2.13 1.38A5.9 5.9 0 0 0 .63 4.14c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg>
+    </a></li>
+    <li><a href="#" aria-label="X (Twitter)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.63 7.58H.47l8.6-9.83L0 1.15h7.59l5.25 6.93 6.06-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+    </a></li>
+    <li><a href="#" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3z"/></svg>
+    </a></li>
+    <li><a href="mailto:hello@example.com" aria-label="Email">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.46v13.08c0 .9-.73 1.63-1.64 1.63h-3.81V11.4L12 16.19 5.45 11.4v8.77H1.64C.73 20.17 0 19.44 0 18.54V5.46c0-2.02 2.31-3.18 3.93-1.96L5.45 4.64 12 9.55l6.55-4.91 1.52-1.14C21.69 2.28 24 3.43 24 5.46z"/></svg>
+    </a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
